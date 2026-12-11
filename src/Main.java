@@ -70,7 +70,8 @@ public class Main {
 			status(player2);
 			
 			//check the winner
-			if(checkWinner()){
+			if(checkWinner() != null{
+				System.out.println(checkWinner() + "wins");
 				gameRuns = false;
 			} else {
 				//changing the turn
@@ -130,7 +131,7 @@ public class Main {
 		}
 	}
 	
-	public void checkWinner() {
+	public Player checkWinner() {
 		
 		
 	}
