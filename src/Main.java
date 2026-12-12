@@ -172,19 +172,25 @@ public class Main {
 		System.out.println("-Defender monster:\n" + defer);
 		System.out.println();
 
-		if (atker.getAtk() == defer.getAtk()) {
-			attacker.setFieldCard(null);
-			defender.setFieldCard(null);
-			System.out.println("*Both monsters are destroyed");
-			System.out.println();
-		} else if (atker.getAtk() > defer.getAtk()) {
-			defender.setFieldCard(null);
-			System.out.println("*Defender is destroyed");
-			System.out.println();
+		if(atker != null && defer != null) {
+			if (atker.getAtk() == defer.getAtk()) {
+				attacker.setFieldCard(null);
+				defender.setFieldCard(null);
+				System.out.println("*Both monsters are destroyed");
+				System.out.println();
+			} else if (atker.getAtk() > defer.getAtk()) {
+				defender.setFieldCard(null);
+				System.out.println("*Defender is destroyed");
+				System.out.println();
+			} else {
+				attacker.setFieldCard(null);
+				attacker.damage(800);
+				System.out.println("*Attacker is destroyed");
+				System.out.println();
+			}
 		} else {
-			attacker.setFieldCard(null);
-			attacker.damage(800);
-			System.out.println("*Attacker is destroyed");
+			defender.damage(800);
+			System.out.printf("*%s does not have a defender" , defender.getName());
 			System.out.println();
 		}
 	}
