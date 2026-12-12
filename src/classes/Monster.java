@@ -28,10 +28,7 @@ public class Monster extends Card {
    }
    
    public String toString() {
-	   return "Monster: " +getName()
-	       + " description :"+getDiscription()
-	       +"Atk :" +Atk
-	       + "def :" +Def; 
+	   return "Monster name: " +getName() + "\ndescription: "+getDiscription() +"\nAtk: " + Atk + "\nDef: " + Def; 
    }
    
 }

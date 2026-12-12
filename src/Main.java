@@ -13,53 +13,113 @@ public class Main {
 		
 		boolean gameRuns = true ;
 		
-		//creating the Players
+		int round = 1;
 		
+		//creating the Players
+		System.out.print("Enter Player 1 name: ");
+		String name1 = scanner.nextLine();
+		Player player1 = new Player(name1);
+
+		String name2;
+		do {
+			System.out.print("Enter Player 2 name: ");
+			name2 = scanner.nextLine();
+		} while(name2.equals(name1));
+		Player player2 = new Player(name2);
+		
+		Player winner = null;
 		
 		//creating 12 Monsters
-		
+		Monster[] cards = new Monster[12];
+        cards[0]  = new Monster(2000, 1500, "Shadow Mage", "Dark magic");
+        cards[1]  = new Monster(2000, 1500, "Void Warlock", "Abyss magic");
+        cards[2]  = new Monster(3000, 2500, "Storm Wyrm", "Thunder dragon");
+        cards[3]  = new Monster(3000, 2500, "Tempest Drake", "Wind dragon");
+        cards[4]  = new Monster(1500, 1200, "Iron Raider", "Melee fighter");
+        cards[5]  = new Monster(1500, 1200, "Steel Bruiser", "Frontline fighter");
+        cards[6]  = new Monster(1800, 1000, "Dawn Warden", "Castle guard");
+        cards[7]  = new Monster(1800, 1000, "Sun Sentinel", "Royal guard");
+        cards[8]  = new Monster(1000, 2000, "Moss Tortoise", "Armored shell");
+        cards[9]  = new Monster(1000, 2000, "Stone Shell", "Rock defender");
+        cards[10] = new Monster(2500, 1800, "Magma Fiend", "Lava creature");
+        cards[11] = new Monster(2500, 1800, "Cinder Demon", "Fire creature");
 		
 		//card distribution
-		for(int i = 0 ; i < 5 ; i++) {
+		for(int i = 0 ; i < 12 ; i += 2) {
 			player1.addCard(cards[i]);
-			player2.addCards(cards[i+1]);
+			player2.addCard(cards[i+1]);
 		}
 		
 		//choosing the active player or who goes first
-		
-		
+		boolean chosen = false;
+		while (!chosen) {
+			System.out.print("enter the name of the player who starts the game:");
+			String firstname = scanner.nextLine();
+			System.out.println();
+			if (firstname.equals(name1)){
+				player1.setisActive(true);
+				player2.setisActive(false);
+				chosen = true;
+			}else if (firstname.equals(name2)){
+				player1.setisActive(false);
+				player2.setisActive(true);
+				chosen = true;
+			}else {
+				System.out.println("name not found,try again");
+			}
+		}
 		while(gameRuns == true) {
 			
+			String roundRespond;
+			do {
+				System.out.printf("start round %d ? (click y) " , round);
+				roundRespond = scanner.next();
+				System.out.println();
+			} while(roundRespond == "y");
+			round += 1;
+			
 			//call summon function starting by the active player then the second
-			if(player1.isActive) {
-				
-				if(player1.cardnbr > 0) {
-					player1.summon();	
+			if(!(player1.getFieldCard() != null && player2.getFieldCard() != null && player1.getCardnbr() == 0 && player2.getCardnbr() == 0)) {
+				if(player1.getisActive()) {
+					
+					if(player1.getCardnbr() > 0) {
+						player1.summon();	
+					}
+					if(player2.getCardnbr() > 0) {
+						player2.summon();	
+					}
+					
+				} else{
+					
+					if(player2.getCardnbr() > 0) {
+						player2.summon();	
+					}
+					if(player1.getCardnbr() > 0) {
+						player1.summon();	
+					}
+					
 				}
-				if(player2.cardnbr > 0) {
-					player2.summon();	
-				}
+			} else {
+				System.out.printf("the Card that in %s Filed is: \n" , player1.getName());
+				System.out.println(player1.getFieldCard());
+				System.out.println();
 				
-			} else{
-				
-				if(player2.cardnbr > 0) {
-					player2.summon();	
-				}
-				if(player1.cardnbr > 0) {
-					player1.summon();	
-				}
-				
+				System.out.printf("the Card that in %s Filed is: \n" , player2.getName());
+				System.out.println(player2.getFieldCard());
+				System.out.println();
 			}
 		
 			//initiate the battle by the active player (question)
-			char respond;
+			String startRespond;
+			
 			do {
-				System.out.println("start the battle ? (click y)");
-				respond = scanner.next();
-			} while(respond == 'y');
+				System.out.print("start the battle ? (click y) ");
+				startRespond = scanner.next();
+				System.out.println();
+			} while(startRespond == "y");
 		
 			//battle runs
-			if(player1.isActive == true) {
+			if(player1.getisActive() == true) {
 				battle(player1 , player2);
 			} else {
 				battle(player2 , player1);
@@ -70,28 +130,31 @@ public class Main {
 			status(player2);
 			
 			//check the winner
-			if(checkWinner() != null{
-				System.out.println(checkWinner() + "wins");
-				gameRuns = false;
-			} else {
+			winner = checkWinner(player1, player2);
+			
+			//stopping the game
+			if(winner == null){
 				//changing the turn
-				if(player1.isActive) {
-					if((player1.cardnbr > 0 && player2.cardnbr > 0) || (player1.cardnbr == 0 && player2.cardnbr > 0)) {
+				if(player1.getisActive()) {
+					if((player1.getCardnbr() > 0 && player2.getCardnbr() > 0) || (player1.getCardnbr() == 0 && player2.getCardnbr() > 0)) {
 						player1.setisActive(false);
 						player2.setisActive(true);
-					} else if(player1.cardnbr > 0 && player2.cardnbr == 0 ) {
-						player1.setisActive(true);
-						player2.setisActive(false));
-					}
-				} else {
-					if((player2.cardnbr > 0 && player1.cardnbr > 0) || (player2.cardnbr == 0 && player1.cardnbr > 0)) {
+					} else if(player1.getCardnbr() > 0 && player2.getCardnbr() == 0 ) {
 						player1.setisActive(true);
 						player2.setisActive(false);
-					} else if(player2.cardnbr > 0 && player1.cardnbr == 0 ) {
+					}
+				} else {
+					if((player2.getCardnbr() > 0 && player1.getCardnbr() > 0) || (player2.getCardnbr() == 0 && player1.getCardnbr() > 0)) {
 						player1.setisActive(true);
-						player2.setisActive(false));
+						player2.setisActive(false);
+					} else if(player2.getCardnbr() > 0 && player1.getCardnbr() == 0 ) {
+						player1.setisActive(true);
+						player2.setisActive(false);
 					}
 				}	
+				
+			} else {
+				gameRuns = false;
 			}
 			
 	}
@@ -104,36 +167,68 @@ public class Main {
 	static void battle(Player attacker, Player defender) {
 		Monster atker = (Monster) attacker.getFieldCard();
 		Monster defer = (Monster) defender.getFieldCard();
-		System.out.println(atker.getName() + "Atk " + atker.getAtk() + "attacks"+ defer.getName() + "Atk " + defer.getAtk());
+		System.out.println("-Attaker monster:\n" + atker);
+		System.out.println();
+		System.out.println("-Defender monster:\n" + defer);
+		System.out.println();
 
 		if (atker.getAtk() == defer.getAtk()) {
 			attacker.setFieldCard(null);
 			defender.setFieldCard(null);
-			System.out.println("both monsters are destroyed");
+			System.out.println("*Both monsters are destroyed");
+			System.out.println();
 		} else if (atker.getAtk() > defer.getAtk()) {
 			defender.setFieldCard(null);
-			System.out.println("defender is destroyed");
+			System.out.println("*Defender is destroyed");
+			System.out.println();
 		} else {
 			attacker.setFieldCard(null);
-			System.out.println("attacker is destroyed");
 			attacker.damage(800);
+			System.out.println("*Attacker is destroyed");
+			System.out.println();
 		}
 	}
 
 	static void status(Player ply) {
-		System.out.printf("%s life points = \n" + ply.getPoint() , ply.getName());
+		System.out.printf("%s life points = %d \n", ply.getName(), ply.getPoint());
 		
 		if (ply.getFieldCard() == null) {
 			System.out.println("Filed is empty");
+			System.out.println();
 		} else {
 			System.out.printf("the Card that in %s Filed is: \n" , ply.getName());
 			System.out.println(ply.getFieldCard());
+			System.out.println();
 		}
 	}
 	
-	public Player checkWinner() {
+	static Player checkWinner(Player player1, Player player2) {
 		
-		
+		if (player1.getPoint() <= 0 || player2.getPoint() <= 0) {
+			if (player1.getPoint() <= 0 && player2.getPoint() <= 0) {
+				System.out.println("Draw");
+				return new Player("Draw");
+			} else if (player1.getPoint() <= 0) {
+				System.out.println(player2.getName() + " wins");
+				return player2;
+			} else {
+				System.out.println(player1.getName() + " wins");
+				return player1;
+			}
+		} else if(player1.getCardnbr() == 0 && player2.getCardnbr() == 0 && player1.getFieldCard() == null && player2.getFieldCard() == null) {
+			if (player1.getPoint() > player2.getPoint()) {	
+				System.out.println(player1.getName() + " wins");
+				return player1;
+			} else if (player2.getPoint() > player1.getPoint()) {
+				System.out.println(player2.getName() + " wins");
+				return player2;
+			} else {
+				System.out.println("Draw");
+				return new Player("Draw");
+			}	
+		} else {
+			return null;
+		}
 	}
 
 }
