@@ -19,6 +19,7 @@ public class Main {
 		System.out.print("Enter Player 1 name: ");
 		String name1 = scanner.nextLine();
 		Player player1 = new Player(name1);
+		player1.setPoints(4000);
 
 		String name2;
 		do {
@@ -26,10 +27,11 @@ public class Main {
 			name2 = scanner.nextLine();
 		} while(name2.equals(name1));
 		Player player2 = new Player(name2);
+		player2.setPoints(4000);
 		
 		Player winner = null;
 		
-		//creating 12 Monsters
+		//creating 20 Monsters
 		Monster[] cards = new Monster[12];
         cards[0]  = new Monster(2000, 1500, "Shadow Mage", "Dark magic");
         cards[1]  = new Monster(2000, 1500, "Void Warlock", "Abyss magic");
@@ -43,9 +45,17 @@ public class Main {
         cards[9]  = new Monster(1000, 2000, "Stone Shell", "Rock defender");
         cards[10] = new Monster(2500, 1800, "Magma Fiend", "Lava creature");
         cards[11] = new Monster(2500, 1800, "Cinder Demon", "Fire creature");
+        cards[12] = new Monster(2200, 1600, "Crimson Hound", "Blood beast");
+        cards[13] = new Monster(2200, 1600, "Frost Serpent", "Ice reptile");
+        cards[14] = new Monster(1200, 2200, "Granite Golem", "Stone guardian");
+        cards[15] = new Monster(1200, 2200, "Bronze Colossus", "Ancient statue");
+        cards[16] = new Monster(2800, 3000, "Thunder Knight", "Storm warrior");
+        cards[17] = new Monster(2800, 3000, "Blaze Paladin", "Holy warrior");
+        cards[18] = new Monster(1700, 1300, "Shadow Assassin", "Night stalker");
+        cards[19] = new Monster(1700, 1300, "Phantom Blade", "Ghost swordsman");
 		
 		//card distribution
-		for(int i = 0 ; i < 12 ; i += 2) {
+		for(int i = 0 ; i < 20 ; i += 2) {
 			player1.addCard(cards[i]);
 			player2.addCard(cards[i+1]);
 		}
@@ -70,6 +80,7 @@ public class Main {
 		}
 		while(gameRuns == true) {
 			
+			//starting the round
 			String roundRespond;
 			do {
 				System.out.printf("start round %d ? (click y) " , round);
@@ -125,11 +136,11 @@ public class Main {
 				battle(player2 , player1);
 			}
 			
-			//display life points and the field state
+			//display life points and the field state using status method
 			status(player1);
 			status(player2);
 			
-			//check the winner
+			
 			winner = checkWinner(player1, player2);
 			
 			//stopping the game

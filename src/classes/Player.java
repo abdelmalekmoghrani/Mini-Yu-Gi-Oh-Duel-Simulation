@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Player {
 
-	private int points = 4000 ;
+	private int points;
 	private int cardnbr = 0 ;
 	
 	private boolean isActive = false ;
@@ -67,7 +67,7 @@ public class Player {
 	public void addCard(Card newCard){
 		if(newCard instanceof Monster) {
 			Monster isMon = (Monster) newCard;
-			if(cardnbr < 6) {
+			if(cardnbr < 10) {
 				hand[cardnbr] = new Monster(isMon.getAtk() , isMon.getDef() , isMon.getName() , isMon.getDiscription());
 				cardnbr += 1 ;
 			}
